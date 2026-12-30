@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #E62319;
+  --color-brand-darkRed: #C41C13;
+  --color-brand-black: #1A1A1A;
+  --color-brand-dark: #111111;
+  --color-brand-gray: #F4F4F5;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+  
