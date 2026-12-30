@@ -2,7 +2,11 @@ import { useState, type FormEvent } from "react";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function ContactForm() {
+type ContactFormProps = {
+  className?: string;
+};
+
+export function ContactForm({ className }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -39,7 +43,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+    <div className={`bg-white p-8 rounded-2xl border border-gray-200 shadow-sm ${className}`}>
       <h2 className="text-3xl font-extrabold text-brand-black mb-2">Pošaljite upit</h2>
       <p className="text-gray-600 text-sm mb-6">
         Odgovaramo u najkraćem roku s informacijom o dostupnosti i cijeni.
@@ -95,15 +99,16 @@ export function ContactForm() {
           <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-1">
             Opis projekta / Lokacija gradilišta *
           </label>
-          <textarea
+            <textarea
             id="message"
             name="message"
             rows={4}
             required
             disabled={status === "sending"}
             placeholder="Navedite lokaciju, okvirno trajanje najma i željenu visinu/doseg krana..."
-            className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none transition"
+            className="w-full h-32 resize-none px-4 py-2.5 rounded-lg border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none transition"
           />
+
         </div>
 
         {status === "sent" && (

@@ -36,7 +36,7 @@ const galleryItems: GalleryItem[] = [
     alt: "Toranjski kran u radu",
     caption: "Toranjski kran u radu",
   },
-    {
+  {
     id: "gradevinska-operativa",
     src: "https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?auto=format&fit=crop&w=1400&q=80",
     alt: "Građevinska operativa",
@@ -160,7 +160,7 @@ export default function App() {
 
       {/* Hero Sekcija */}
       <section className="relative bg-brand-dark text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/40 z-10" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/70 to-black/40 z-10" />
         <img
           src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80"
           alt="Građevinski kran na gradilištu"
@@ -233,10 +233,10 @@ export default function App() {
       {/* Kontakt i lokacija */}
       <section id="kontakt" className="py-20 bg-brand-gray border-t border-gray-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid lg:grid-cols-2 gap-10 items-start">
-            <ContactForm />
+          <div className="grid lg:grid-cols-2 gap-10 items-stretch">
+            <ContactForm className="h-full flex flex-col" />
 
-            <div className="space-y-6">
+            <div className="flex flex-col gap-6 h-full">
               <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
                 <h3 className="text-xl font-bold mb-4">Kontakt podaci</h3>
                 <ul className="space-y-3 text-sm text-gray-700">
@@ -268,7 +268,7 @@ export default function App() {
                 </ul>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm h-72 bg-gray-100 flex items-center justify-center text-sm text-gray-500 px-6 text-center">
+              <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm flex-1 min-h-72 bg-white flex items-center justify-center text-sm text-gray-500 px-6 text-center">
                 Mapa će biti dodana nakon potvrde lokacije klijenta.
               </div>
             </div>
