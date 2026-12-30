@@ -1,4 +1,6 @@
 import { ContactForm } from "./components/ContactForm";
+import { GallerySection } from "./components/GallerySection";
+import type { GalleryItem } from "./components/GalleryModal";
 
 const services = [
   {
@@ -21,30 +23,42 @@ const services = [
   },
 ];
 
-const galleryImages = [
+const galleryItems: GalleryItem[] = [
   {
-    src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80",
+    id: "montaza-krana",
+    src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80",
     alt: "Montaža krana na gradilištu",
+    caption: "Montaža krana na gradilištu",
   },
   {
-    src: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80",
+    id: "toranjski-kran",
+    src: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
     alt: "Toranjski kran u radu",
+    caption: "Toranjski kran u radu",
   },
   {
-    src: "https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?auto=format&fit=crop&w=800&q=80",
+    id: "gradevinska-operativa",
+    src: "https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?auto=format&fit=crop&w=1400&q=80",
     alt: "Građevinska operativa",
+    caption: "Građevinska operativa",
   },
   {
-    src: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80",
+    id: "tehnicki-pregled",
+    src: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80",
     alt: "Tehnički pregled konstrukcije",
+    caption: "Tehnički pregled konstrukcije",
   },
   {
-    src: "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&w=800&q=80",
+    id: "rad-na-visini",
+    src: "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&w=1400&q=80",
     alt: "Rad na visini",
+    caption: "Rad na visini",
   },
   {
-    src: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80",
+    id: "industrijsko-gradiliste",
+    src: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1400&q=80",
     alt: "Industrijsko gradilište",
+    caption: "Industrijsko gradilište",
   },
 ];
 
@@ -107,7 +121,7 @@ export default function App() {
   return (
     <div className="bg-white text-brand-black antialiased selection:bg-brand-red selection:text-white">
       {/* Header / Navigacija */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
           <a
             href="#"
@@ -135,7 +149,10 @@ export default function App() {
             </a>
           </nav>
 
-          <a href="#kontakt" className="md:hidden bg-brand-red text-white text-xs font-bold px-4 py-2 rounded-lg">
+          <a
+            href="#kontakt"
+            className="md:hidden bg-brand-red text-white text-xs font-bold px-4 py-2 rounded-lg"
+          >
             Upit
           </a>
         </div>
@@ -206,35 +223,12 @@ export default function App() {
         </div>
       </section>
 
-      {/* Galerija */}
-      <section id="galerija" className="py-20 bg-white">
+      {/* Galerija (lightbox + fallback) */}
+      <div className="bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-black mb-2">Galerija radova</h2>
-              <p className="text-gray-600">Izdvojeni kranovi i projekti s terena.</p>
-            </div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
-              {galleryImages.length} fotografija
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {galleryImages.map((img) => (
-              <div
-                key={img.src}
-                className="group overflow-hidden rounded-xl border border-gray-200 aspect-[4/3] bg-gray-100"
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                />
-              </div>
-            ))}
-          </div>
+          <GallerySection items={galleryItems} />
         </div>
-      </section>
+      </div>
 
       {/* Kontakt i lokacija */}
       <section id="kontakt" className="py-20 bg-brand-gray border-t border-gray-200">
