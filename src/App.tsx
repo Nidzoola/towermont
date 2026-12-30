@@ -36,9 +36,9 @@ const galleryItems: GalleryItem[] = [
     alt: "Toranjski kran u radu",
     caption: "Toranjski kran u radu",
   },
-  {
+    {
     id: "gradevinska-operativa",
-    src: "https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?auto=format&fit=crop&w=1400&q=80",
+    src: "https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?auto=format&fit=crop&w=1400&q=80",
     alt: "Građevinska operativa",
     caption: "Građevinska operativa",
   },
